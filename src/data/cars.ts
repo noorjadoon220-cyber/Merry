@@ -1,0 +1,280 @@
+import type { CarModel, TimeSlot, BookingStatus } from '../types.ts';
+
+export const CATALOG_CAR_IDS = [
+  'meridian-s7',
+  'caldera-rx',
+  'vanguard-gt',
+  'solaris-e4',
+  'nordic-v9',
+  'apex-k2',
+] as const;
+
+export const CAR_CATALOG: CarModel[] = [
+  {
+    id: 'meridian-s7',
+    brand: 'Meridian',
+    model: 'S7 Touring',
+    year: 2026,
+    bodyStyle: 'Sedan',
+    price: 68900,
+    tagline: 'Long-range electric executive composure.',
+    description:
+      'Dual-motor all-wheel drive with air suspension, acoustic laminated glass, and a sculpted cabin engineered for quiet transcontinental travel.',
+    imageUrl: '/src/assets/images/meridian_s7_sedan_1798357633464.jpg',
+    engine: 'Dual-Motor Electric (408 kW)',
+    transmission: 'Single-Speed Direct Drive',
+    fuelType: 'Electric',
+    mileage: '412 mi range (126 MPGe)',
+    efficiencyScore: 126,
+    horsepower: '547 hp',
+    torque: '590 lb-ft',
+    acceleration: '3.4 s (0–60 mph)',
+    drivetrain: 'All-Wheel Drive',
+    seating: 5,
+    cargoVolume: '19.2 cu ft',
+    warranty: '4 yr / 50,000 mi basic · 8 yr battery',
+    colors: [
+      { name: 'Pearl White', hex: '#F1EFEA' },
+      { name: 'Graphite Slate', hex: '#383D45' },
+      { name: 'Deep Navy', hex: '#1E2D45' },
+      { name: 'Obsidian Black', hex: '#17181A' },
+    ],
+    defaultAvailable: true,
+  },
+  {
+    id: 'caldera-rx',
+    brand: 'Caldera',
+    model: 'RX Hybrid',
+    year: 2026,
+    bodyStyle: 'SUV',
+    price: 54400,
+    tagline: 'Three-row versatility with plug-in range.',
+    description:
+      'A spacious family SUV pairing an electric city commute with seamless hybrid highway range, adaptive dampers, and generous passenger comfort.',
+    imageUrl: '/src/assets/images/caldera_rx_suv_1798357633215.jpg',
+    engine: '2.5L Turbo I4 + Electric Motor',
+    transmission: '8-Speed Automatic',
+    fuelType: 'Plug-in Hybrid',
+    mileage: '38 MPG combined · 48 mi EV',
+    efficiencyScore: 86,
+    horsepower: '362 hp',
+    torque: '410 lb-ft',
+    acceleration: '5.4 s (0–60 mph)',
+    drivetrain: 'All-Wheel Drive',
+    seating: 7,
+    cargoVolume: '42.6 cu ft',
+    warranty: '4 yr / 50,000 mi basic · 8 yr hybrid',
+    colors: [
+      { name: 'Forest Green', hex: '#2B4A3B' },
+      { name: 'Warm Stone', hex: '#B9B1A3' },
+      { name: 'Polar Silver', hex: '#C7CCD1' },
+      { name: 'Midnight Charcoal', hex: '#26292E' },
+    ],
+    defaultAvailable: true,
+  },
+  {
+    id: 'vanguard-gt',
+    brand: 'Vanguard',
+    model: 'GT Coupe',
+    year: 2026,
+    bodyStyle: 'Coupe',
+    price: 82500,
+    tagline: 'Grand touring precision and balanced poise.',
+    description:
+      'Hand-finished cockpit wrapped around a twin-turbocharged inline-six with carbon-ceramic braking, rear-axle steering, and track-calibrated dynamics.',
+    imageUrl: '/src/assets/images/vanguard_gt_coupe_1798357633443.jpg',
+    engine: '3.0L Twin-Turbo Inline-6',
+    transmission: '8-Speed Dual-Clutch',
+    fuelType: 'Gasoline',
+    mileage: '24 MPG combined',
+    efficiencyScore: 24,
+    horsepower: '503 hp',
+    torque: '479 lb-ft',
+    acceleration: '3.5 s (0–60 mph)',
+    drivetrain: 'Rear-Wheel Drive',
+    seating: 4,
+    cargoVolume: '11.4 cu ft',
+    warranty: '4 yr / 50,000 mi comprehensive',
+    colors: [
+      { name: 'Burgundy Crimson', hex: '#7A1F2B' },
+      { name: 'Jet Black', hex: '#141518' },
+      { name: 'Chalk Grey', hex: '#D3D1CB' },
+      { name: 'Titanium Bronze', hex: '#6E6358' },
+    ],
+    defaultAvailable: true,
+  },
+  {
+    id: 'solaris-e4',
+    brand: 'Solaris',
+    model: 'E4 Hatch',
+    year: 2026,
+    bodyStyle: 'Hatchback',
+    price: 36900,
+    tagline: 'Agile urban efficiency with clean geometry.',
+    description:
+      'Compact footprint built for dense city streets without sacrificing interior volume, offering DC fast charging from 10% to 80% in 26 minutes.',
+    imageUrl: '/src/assets/images/solaris_e4_hatch_1798357634220.jpg',
+    engine: 'Single-Motor Electric (215 kW)',
+    transmission: 'Single-Speed Automatic',
+    fuelType: 'Electric',
+    mileage: '295 mi range (132 MPGe)',
+    efficiencyScore: 132,
+    horsepower: '288 hp',
+    torque: '295 lb-ft',
+    acceleration: '5.8 s (0–60 mph)',
+    drivetrain: 'Front-Wheel Drive',
+    seating: 5,
+    cargoVolume: '23.8 cu ft',
+    warranty: '4 yr / 50,000 mi basic · 8 yr battery',
+    colors: [
+      { name: 'Satin Silver', hex: '#B9BDC2' },
+      { name: 'Glacier White', hex: '#EAECEB' },
+      { name: 'Nordic Slate', hex: '#4B5563' },
+      { name: 'Copper Clay', hex: '#A45B3E' },
+    ],
+    defaultAvailable: true,
+  },
+  {
+    id: 'nordic-v9',
+    brand: 'Nordic',
+    model: 'V9 Estate',
+    year: 2026,
+    bodyStyle: 'Wagon',
+    price: 61200,
+    tagline: 'Scandinavian touring craft for every season.',
+    description:
+      'A low-slung estate pairing sedan handling with wagon utility, featuring mild-hybrid efficiency, open-pore ash wood trim, and heated seating throughout.',
+    imageUrl: '/src/assets/images/nordic_v9_estate_1798357634536.jpg',
+    engine: '2.0L Mild-Hybrid Turbo I4',
+    transmission: '8-Speed Geartronic Auto',
+    fuelType: 'Hybrid',
+    mileage: '34 MPG combined',
+    efficiencyScore: 34,
+    horsepower: '316 hp',
+    torque: '295 lb-ft',
+    acceleration: '5.9 s (0–60 mph)',
+    drivetrain: 'All-Wheel Drive',
+    seating: 5,
+    cargoVolume: '50.9 cu ft',
+    warranty: '4 yr / 50,000 mi comprehensive',
+    colors: [
+      { name: 'Midnight Navy', hex: '#1F3A56' },
+      { name: 'Birch White', hex: '#ECEAE4' },
+      { name: 'Steel Pewter', hex: '#686F75' },
+      { name: 'Spruce Green', hex: '#344B47' },
+    ],
+    defaultAvailable: true,
+  },
+  {
+    id: 'apex-k2',
+    brand: 'Apex',
+    model: 'K2 Overland',
+    year: 2026,
+    bodyStyle: 'Pickup',
+    price: 58800,
+    tagline: 'Capable hybrid strength with refined composure.',
+    description:
+      'Built on a boxed high-strength frame with hybrid torque on tap, locking rear differential, damped tailgate, and a quiet dual-zone crew cab.',
+    imageUrl: '/src/assets/images/apex_k2_pickup_1798357636012.jpg',
+    engine: '3.5L Twin-Turbo V6 Hybrid',
+    transmission: '10-Speed Automatic',
+    fuelType: 'Hybrid',
+    mileage: '27 MPG combined',
+    efficiencyScore: 27,
+    horsepower: '437 hp',
+    torque: '583 lb-ft',
+    acceleration: '5.7 s (0–60 mph)',
+    drivetrain: '4-Wheel Drive',
+    seating: 5,
+    cargoVolume: '5.5 ft bed · 1,680 lb payload',
+    warranty: '3 yr / 36,000 mi basic · 8 yr hybrid',
+    colors: [
+      { name: 'Matte Bronze', hex: '#7D6A56' },
+      { name: 'Desert Sand', hex: '#C6B69C' },
+      { name: 'Shadow Black', hex: '#1B1C1E' },
+      { name: 'Granite Grey', hex: '#555A60' },
+    ],
+    defaultAvailable: true,
+  },
+];
+
+export function getCarById(id: string): CarModel | undefined {
+  return CAR_CATALOG.find((car) => car.id === id);
+}
+
+export function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+export interface SampleBookingSeed {
+  id: string;
+  bookingRef: string;
+  carId: string;
+  selectedColor: string;
+  customerName: string;
+  contactPhone: string;
+  customerEmail: string;
+  daysFromNow: number;
+  preferredTime: TimeSlot;
+  notes: string;
+  status: BookingStatus;
+}
+
+export const SAMPLE_BOOKING_SEEDS: SampleBookingSeed[] = [
+  {
+    id: 'sample-booking-01',
+    bookingRef: 'MM-SMPL01',
+    carId: 'meridian-s7',
+    selectedColor: 'Pearl White',
+    customerName: 'Daniel Mercer (Sample)',
+    contactPhone: '+1 (555) 201-4410',
+    customerEmail: 'daniel.mercer@example.com',
+    daysFromNow: 2,
+    preferredTime: '10:30 AM',
+    notes: 'Interested in highway range demo and home charger overview.',
+    status: 'confirmed',
+  },
+  {
+    id: 'sample-booking-02',
+    bookingRef: 'MM-SMPL02',
+    carId: 'caldera-rx',
+    selectedColor: 'Forest Green',
+    customerName: 'Priya Nair (Sample)',
+    contactPhone: '+1 (555) 204-8821',
+    customerEmail: 'priya.nair@example.com',
+    daysFromNow: 3,
+    preferredTime: '02:00 PM',
+    notes: 'Comparing third-row seating clearance for family trips.',
+    status: 'pending',
+  },
+  {
+    id: 'sample-booking-03',
+    bookingRef: 'MM-SMPL03',
+    carId: 'vanguard-gt',
+    selectedColor: 'Burgundy Crimson',
+    customerName: 'Hannah Brooks (Sample)',
+    contactPhone: '+1 (555) 219-6634',
+    customerEmail: 'hannah.brooks@example.com',
+    daysFromNow: 5,
+    preferredTime: '03:30 PM',
+    notes: 'Requesting scenic route evaluation with dual-clutch manual mode.',
+    status: 'pending',
+  },
+  {
+    id: 'sample-booking-04',
+    bookingRef: 'MM-SMPL04',
+    carId: 'solaris-e4',
+    selectedColor: 'Satin Silver',
+    customerName: 'Omar Farooq (Sample)',
+    contactPhone: '+1 (555) 233-1907',
+    customerEmail: 'omar.farooq@example.com',
+    daysFromNow: 1,
+    preferredTime: '09:00 AM',
+    notes: 'Completed city commute test drive and requested lease summary.',
+    status: 'completed',
+  },
+];

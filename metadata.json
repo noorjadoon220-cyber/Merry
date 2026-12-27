@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Motors",
+  "description": "Explore vehicle models, compare specifications and prices side-by-side, and book dealership test drives with customer booking management and an admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
